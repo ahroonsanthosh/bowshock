@@ -2584,10 +2584,17 @@ Amendment 3).
     1e-9 only near 39,000): under the registered rules this level 1 does
     not count, and a W6 case like it would be refused there
     (`ofjudge.level_checks` on its record says so). The test is judged on
-    level 4 and goes on; this is reported as part of it. Whether it is a
-    cost of K = 30 or of the small cap is not known: the same case's
-    levels 0 and 1 at K = 10 are being run beside it, on a core level 2
-    leaves idle, to tell.
+    level 4 and goes on; this is reported as part of it.
+  - It is the small cap's, not K = 30's. The same case's levels 0 and 1
+    at the registered K = 10, run beside the test on a core level 2 left
+    idle (records in `openfoam/trials/M03K10/`), did the same: level 1
+    reached its limit at residual 1e-9.09, its range 2.2e-8 and drift 0.40
+    of it, refused by the same rules; the two residual histories agree to
+    0.01 decades at every 5,000-iteration save. Level 1's drag is
+    0.06360875 at K = 10 against 0.06360526 at K = 30, 5.5e-5 of it apart
+    (level 0's 1.4e-4). So W6's cases at r_n/R 0.03 may be refused at
+    level 1 under the registered limit whichever K is used: a refusal,
+    never a wrong value, and no rule is changed for it here.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
