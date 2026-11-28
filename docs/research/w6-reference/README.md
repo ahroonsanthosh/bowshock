@@ -2595,6 +2595,17 @@ Amendment 3).
     (level 0's 1.4e-4). So W6's cases at r_n/R 0.03 may be refused at
     level 1 under the registered limit whichever K is used: a refusal,
     never a wrong value, and no rule is changed for it here.
+  - Level 2 (K = 30) counts. Its residual fell to 1e-9.6 by 20,000
+    iterations and then stayed between 1e-9.70 and 1e-9.85; the stall
+    rule stopped it at the 30,000 save (30,010 iterations, 6,151 s), drag
+    0.0635535749, its range over its last quarter 1.0e-11 (1.6e-10 of
+    it) and drift 3.5e-12. That drift is above a quarter of the range,
+    so `ofjudge.level_checks` takes it with Amendment 1's charge: an
+    iterative error of 2.8e-8 (4.4e-7 of the drag), no check failing.
+    |Cp| against the outer boundary 8.4e-12, the shock's reach 0.69, the
+    outlet's least Mach 1.27, the axis's first cell 0.62% above pitot's.
+    The drag from level 1 to level 2 fell by 5.2e-5 (8.1e-4 of it), after
+    rising 4.4e-4 from level 0 to level 1.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
