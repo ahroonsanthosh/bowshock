@@ -2567,6 +2567,27 @@ Amendment 3).
     and reviewed independently before use; then every check runs again
     (V1 to V5, with V4's level 4) and five new blind checks are made,
     their answers unseen. If it fails, the choice goes back to the owner.
+  - Levels 0 and 1 (2026-11-28; records in `openfoam/trials/M03K30/`).
+    Neither cycles: both ran to their limits with their residuals still
+    falling steadily. Level 0 (not a level used): 30,000 iterations,
+    residual 1e-3.62, drag 0.0631614 still rising (its mean up 4.2e-4
+    over its last 2,500 iterations), |Cp| 3.4e-6 against the outer
+    boundary, the axis's first cell's total pressure 6.9% above pitot's.
+    Level 1: 40,000 iterations (4,061 s), residual 1e-9.08, falling about
+    0.3 decades every 2,500 iterations; drag 0.06360526, its range over
+    its last quarter 2.3e-8 (3.6e-7 of it), the means of its last two
+    eighths 9.2e-9 apart, 0.41 of the range; |Cp| against the outer
+    boundary 4.5e-9, the shock's reach 0.69, the outlet's least Mach
+    1.27, the axis's first cell 1.9% above pitot's. That drift fails R3's
+    test (a quarter of the range), the range fails Amendment 1's (1e-8
+    of the drag), and the stall rule never applied (its residuals reached
+    1e-9 only near 39,000): under the registered rules this level 1 does
+    not count, and a W6 case like it would be refused there
+    (`ofjudge.level_checks` on its record says so). The test is judged on
+    level 4 and goes on; this is reported as part of it. Whether it is a
+    cost of K = 30 or of the small cap is not known: the same case's
+    levels 0 and 1 at K = 10 are being run beside it, on a core level 2
+    leaves idle, to tell.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
