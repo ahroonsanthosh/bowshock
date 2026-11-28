@@ -56,3 +56,8 @@ limiter acts between the wall and the shock on the cap's rays.
 level); `oftrial.py` takes `OF_FLAT_TO` for a sharp nose's flat outer
 boundary (Amendment 2). `L4x/SWK10.out` and `L4x/SWK30.out` are
 `limmap4.py`'s maps of the limiter's switching between two saves.
+
+K = 30's margin test (the owner's choice, 2026-11-28): `margin.py` runs
+a capped case's levels 0 to 4 with the registered settings and K = 30, as
+the registered runner runs a check (widening on R3's failures, then level
+4 from level 3). `M03K30/` will keep its levels' records.
