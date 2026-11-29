@@ -61,3 +61,5 @@ K = 30's margin test (the owner's choice, 2026-11-28): `margin.py` runs
 a capped case's levels 0 to 4 with the registered settings and K = 30, as
 the registered runner runs a check (widening on R3's failures, then level
 4 from level 3). `M03K30/` keeps its levels' records (`record.json`, `monitor.csv`, `wall.csv`) as each finishes; `M03K10/` the same case's levels 0 and 1 at K = 10, run beside it for comparison.
+
+`limmap4r.py` is `limmap4.py` with the cap's r_n/R taken from RATIO; `M03K30/limmap-L4-20000-23147.txt` is its map of the margin test's level 4.

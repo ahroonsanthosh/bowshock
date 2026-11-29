@@ -1,7 +1,7 @@
 """
 Where the limiter acts in a capped ogive's shock layer (4 calibers, r_n/R from RATIO, default 0.10, Mach 1.3).
 
-    python3 -I limmap4.py <tag> <case> <time> <level> <K> [<time2>]
+    RATIO=0.03 python3 -I limmap4r.py <tag> <case> <time> <level> <K> [<time2>]
 
 Copies the case's mesh and the save's rho, U, T (reconstructing a decomposed
 case), writes grad(rho), grad(U), grad(T) with cellVenkatakrishnan at K and
