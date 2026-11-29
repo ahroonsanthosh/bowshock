@@ -2634,6 +2634,12 @@ Amendment 3).
     (flat at 1e-1.4 from 6,000), not how K = 30's levels 2 and 3 here
     converged (falling steadily to their floors). Not yet a result: the
     test runs on to 100,000 or until level 4 converges or stalls.
+    To 14,550 the same: the residual between 1e-0.80 and 1e-0.85 from
+    11,500, the drag's mean 0.0635343 and falling about 1e-8 every 500
+    iterations. With its trend taken out, the drag's wobble has the
+    trial's cycle's periods, its strongest components at about 99 and 60
+    iterations (the trial's from 90,000: 97 and 62), at a tenth of its
+    size (rms 2.4e-8 against 2.2e-7).
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
