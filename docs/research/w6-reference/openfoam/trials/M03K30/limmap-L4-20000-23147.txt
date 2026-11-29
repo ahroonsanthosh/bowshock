@@ -1,0 +1,7 @@
+M03L4K30: level 4 (1024x512), time 20000, K 30; shock j on rays 0, 32, 63: 264, 259, 324
+  grad(rho), cap (i < 64): layer (wall+2 to shock-6): acts in 94.3%, mean 1-psi 8.87e-03; shock (shock-5 to shock+5): acts in 88.1%, mean 1-psi 3.60e-01; ahead (shock+6 on): acts in 0.6%, mean 1-psi 1.27e-03
+    changes by > 0.05 from 20000 to 23147: layer (wall+2 to shock-6) 0 of 16895, shock (shock-5 to shock+5) 29 of 704, ahead (shock+6 on) 0 of 15041
+  grad(T), cap (i < 64): layer (wall+2 to shock-6): acts in 96.8%, mean 1-psi 8.88e-03; shock (shock-5 to shock+5): acts in 83.9%, mean 1-psi 3.31e-01; ahead (shock+6 on): acts in 0.3%, mean 1-psi 5.97e-04
+    changes by > 0.05 from 20000 to 23147: layer (wall+2 to shock-6) 28 of 16895, shock (shock-5 to shock+5) 65 of 704, ahead (shock+6 on) 0 of 15041
+  grad(U), cap (i < 64): layer (wall+2 to shock-6): acts in 99.4%, mean 1-psi 2.21e-02; shock (shock-5 to shock+5): acts in 91.3%, mean 1-psi 3.80e-01; ahead (shock+6 on): acts in 0.6%, mean 1-psi 9.88e-04
+    changes by > 0.05 from 20000 to 23147: layer (wall+2 to shock-6) 0 of 16895, shock (shock-5 to shock+5) 28 of 704, ahead (shock+6 on) 0 of 15041

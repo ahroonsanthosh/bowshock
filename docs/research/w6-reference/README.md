@@ -2640,6 +2640,19 @@ Amendment 3).
     trial's cycle's periods, its strongest components at about 99 and 60
     iterations (the trial's from 90,000: 97 and 62), at a tenth of its
     size (rms 2.4e-8 against 2.2e-7).
+    To 23,150 the same, the drag's mean now 0.06353432 to 8 digits
+    since 19,000. The limiter mapped as for the trial (the cap's first
+    sixteenth of the wall's cells, saves 20,000 and 23,147): in the
+    shock's cells it limits as K = 10 did in the trial's cycle, not as
+    K = 30 did there (mean 1 - psi 0.36, 0.33 and 0.38 for rho, T and U,
+    against K = 10's 0.34, 0.31 and 0.36 and K = 30's 0.30, 0.24 and
+    0.30), and it switches: 29, 65 and 28 of the 704 shock cells change
+    psi by more than 0.05 (K = 10's cycle: 35, 73 and 33 in 25
+    iterations; K = 30 converging there: none in 200), 28 layer cells for
+    T and none ahead of the shock. These saves are 3,147 iterations
+    apart, so some of that may be slow change, but the drag's mean did
+    not move between them. So far it looks like the same cycle, from the
+    same switching, on a cap with a third of the trial's cells' size.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
