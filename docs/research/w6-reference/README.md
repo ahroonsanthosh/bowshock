@@ -2606,6 +2606,26 @@ Amendment 3).
     outlet's least Mach 1.27, the axis's first cell 0.62% above pitot's.
     The drag from level 1 to level 2 fell by 5.2e-5 (8.1e-4 of it), after
     rising 4.4e-4 from level 0 to level 1.
+  - Level 3 (K = 30, 2 processes) counts. Its residual fell about 0.6
+    decades every 2,500 iterations to 1e-9.4 by 33,000 and then stayed
+    between 1e-9.39 and 1e-9.52, half a decade above the trial's level 3
+    (1e-10.0 at r_n/R 0.10): the smaller cap's floor sits higher, as the
+    registration allowed it might. The stall rule stopped it at the
+    45,000 save (45,010 iterations; at 40,000 its last quarter still held
+    residuals near 1e-8.9), drag 0.0635390684, its range over its last
+    quarter 4.7e-13 (7.3e-12 of it) and drift 1.5e-14: R3's iterative
+    rule takes it, its iterative error the range. |Cp| against the outer
+    boundary 4.6e-13, the shock's reach 0.67, the outlet's least Mach
+    1.27, the axis's first cell 0.57% above pitot's. A container restart
+    stopped it once; it went on from its 5,000 save, as the runner
+    resumes any level. The drag from level 2 to level 3 fell by 1.45e-5
+    (2.3e-4 of it), 3.6 times less than from level 1 to level 2.
+  - Level 4 started from level 3 on 4 processes (2026-11-29). If its
+    floor rises from level 3's as the trial's did (about 0.3 decades a
+    level), it sits near 1e-9.15, just inside the stall rule's 1e-9; if
+    it sits above 1e-9 it can neither converge nor stall and fails the
+    test at 100,000 even with its drag fixed. Either outcome is reported
+    as it is, a floor apart from a cycle.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
