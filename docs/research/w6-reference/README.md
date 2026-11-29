@@ -2626,6 +2626,14 @@ Amendment 3).
     it sits above 1e-9 it can neither converge nor stall and fails the
     test at 100,000 even with its drag fixed. Either outcome is reported
     as it is, a floor apart from a cycle.
+  - Level 4 so far (to 9,900 iterations): its residual fell from 1e0.65
+    to 1e-0.9 by 4,000 and since then has stayed between 1e-0.84 and
+    1e-0.94; the drag's mean falls slowly (0.06353467 at 4,000 to
+    0.06353446 at 9,900) under a wobble of about 1e-7 in every 500
+    iterations. That is how the level 4 trial at K = 10 began its cycle
+    (flat at 1e-1.4 from 6,000), not how K = 30's levels 2 and 3 here
+    converged (falling steadily to their floors). Not yet a result: the
+    test runs on to 100,000 or until level 4 converges or stalls.
 - Next: the margin test. V4's level 4 and V4's verdict, the last of V1
   to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
