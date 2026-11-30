@@ -2678,8 +2678,41 @@ Amendment 3).
     So on W6's smallest cap at Mach 1.3, K = 30 does not end level 4's
     cycle, where on the trial's cap (r_n/R 0.10) it did. (Records in
     `openfoam/trials/M03K30/L4/`.)
-- Next: the margin test failed, so by its terms the choice goes back to
-  the owner. V4's level 4 and V4's verdict, the last of V1 to V5, wait
-  on that choice and what follows; then the W6 cases and the hold-out.
-  No W6 case runs and nothing is served before then: every capped nose
-  stays refused.
+- The owner was given the result (2026-11-30) with four choices: trial
+  a larger K, trial freezing the limiter once the cycle sets in, count a
+  cycling level 4 charged its range, or stop. **They chose to trial a
+  larger K.** The trial, set before it runs:
+  - As the K = 20 and K = 30 trials on the level 4 trial did, it goes on
+    from a cycling save: the margin test's level 4 at 100,000 (K = 30),
+    on 4 processes, saving every 200 iterations, everything else as
+    registered (`openfoam/trials/l4x.py`). K = 60 first, then K = 100 if
+    60 does not end the cycle. The limiter's eps^2 is (K h)^3, h the
+    cell's own size, so on a cap whose cells are a third the size K = 60
+    and 90 give the eps that K = 20 and 30 gave on the trial's cap. That
+    is a guide only: eps's reach alone did not explain why level 4
+    cycles and level 3 does not.
+  - Each K is first run for 3,600 iterations (one window). If at the end
+    its residual is at or below 1e-3 and still falling (the mean of its
+    log over the last 1,000 iterations at least 0.1 decades below the
+    1,000 before), it runs on until it converges, or the stall rule
+    holds on its history since its start (as the trial's K = 30 run was
+    measured), or its residual stops falling above 1e-9 for 10,000
+    iterations (a floor above the rule), and is reported as it ends. If
+    its residual is above 1e-2, or at or below 1e-3 but not falling, it
+    still cycles and the next K starts. In between, it runs one more
+    window and is judged the same way at its end. If K = 100 also still
+    cycles, the choice goes back to the owner.
+  - A K that ends the cycle here is not adopted on this alone: these
+    runs start from K = 30's cycling state, not from level 3 at the new
+    K as the scheme would run them. The owner is brought what was found,
+    the K and its margin (the largest K tried that still cycles), to
+    choose from; Amendment 4, its independent review, V1 to V5 again
+    with V4's level 4, and five new blind checks follow only on their
+    choice. A larger K limits less and moves the coarse levels' drags
+    (K = 30 moved levels 0 to 2 of the screening cases by up to 1e-3 of
+    the drag), so whether it is as accurate is for those checks to
+    measure.
+- Next: the larger-K trial. V4's level 4 and V4's verdict, the last of
+  V1 to V5, wait on it and what follows; then the W6 cases and the
+  hold-out. No W6 case runs and nothing is served before then: every
+  capped nose stays refused.
