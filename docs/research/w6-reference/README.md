@@ -2653,7 +2653,33 @@ Amendment 3).
     apart, so some of that may be slow change, but the drag's mean did
     not move between them. So far it looks like the same cycle, from the
     same switching, on a cap with a third of the trial's cells' size.
-- Next: the margin test. V4's level 4 and V4's verdict, the last of V1
-  to V5, wait on it and what follows; then the W6 cases and the
-  hold-out. No W6 case runs and nothing is served before then: every
-  capped nose stays refused.
+  - Level 4, the end: **it reached its limit of 100,000 iterations
+    (2026-11-30 21:16 UTC) neither converged nor stalled, so K = 30
+    fails the margin test.** From 20,000 iterations to the end its
+    residual stayed between 1e-0.85 and 1e-0.80 (from 11,500, 1e-0.86 to
+    1e-0.79 in the monitor's records every 10 iterations), about eight
+    decades above the stall rule's 1e-9 and above the K = 10 trial's
+    cycle (1e-1.46 to 1e-1.34). Its drag at 100,000 is 0.0635343200;
+    the means of each 1,000 iterations from 20,000 on lie within 1.5e-9
+    of each other (2.3e-8 of the drag). Over its last quarter (75,010 to
+    100,000) the drag's range is 1.03e-7 (1.6e-6 of itself, a tenth of
+    the trial's 1.6e-5) and the means of its last two eighths differ by
+    9.8e-11. |Cp| against the outer boundary 1.0e-12, the shock's reach
+    0.66, the outlet's least Mach 1.27, the axis's first cell 0.63%
+    above pitot's. Its drag is 4.75e-6 (7.5e-5 of it) below level 3's,
+    3.1 times less than the step from level 2 to level 3 (which was 3.6
+    times less than the step from level 1 to level 2).
+    `ofjudge.level_checks` takes it as O3 takes any level at its limit
+    (range within 1e-3 of the drag, the eighths' drift within a quarter
+    of the range: here a thousandth), charging the range, 1.03e-7, as its
+    iterative error, the charge the K = 10 trial's level 4 was given. As
+    there, that does not make level 4 admissible: the test's condition,
+    set before it ran, is convergence or a stall, and it met neither.
+    So on W6's smallest cap at Mach 1.3, K = 30 does not end level 4's
+    cycle, where on the trial's cap (r_n/R 0.10) it did. (Records in
+    `openfoam/trials/M03K30/L4/`.)
+- Next: the margin test failed, so by its terms the choice goes back to
+  the owner. V4's level 4 and V4's verdict, the last of V1 to V5, wait
+  on that choice and what follows; then the W6 cases and the hold-out.
+  No W6 case runs and nothing is served before then: every capped nose
+  stays refused.
