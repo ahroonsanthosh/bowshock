@@ -2712,6 +2712,16 @@ Amendment 3).
     (K = 30 moved levels 0 to 2 of the screening cases by up to 1e-3 of
     the drag), so whether it is as accurate is for those checks to
     measure.
+  - K = 60 (100,000 to 103,600, 2026-11-30): **it still cycles.** Its
+    residual left K = 30's band (1e-0.85 to 1e-0.80) only to sit
+    slightly lower: between 1e-0.90 and 1e-0.88 over each of its last
+    two 1,000 iterations, the mean of its log -0.890 and then -0.891,
+    not falling. Its drag jumped as K changed (between 0.0634679 and
+    0.0635521 in the first 1,000 iterations), then settled into a wobble
+    of 1.3e-7 to 2.8e-7 per 1,000 iterations about a mean still drifting
+    (0.06353467, then 0.06353455), 2.4e-7 above K = 30's cycle's mean.
+    By the terms, K = 100 starts next from the same save.
+    (`openfoam/trials/L4x/M03-A-K60.csv` and `.out`.)
 - Next: the larger-K trial. V4's level 4 and V4's verdict, the last of
   V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
