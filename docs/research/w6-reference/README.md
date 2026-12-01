@@ -2930,6 +2930,30 @@ Amendment 3).
     runs again (V1 to V5, with V4's level 4) and five new blind checks
     are made, their answers unseen. If it fails, the choice goes back to
     the owner.
+  - Levels 0 and 1 at K = 100 (2026-12-01; records in
+    `openfoam/trials/M03K100/`, their settings' hash 7a8b73a8... as
+    set) did what K = 30's and K = 10's did. Level 0 (not a level used):
+    30,000 iterations (551 s), residual 1e-3.62, drag 0.0631538 still
+    rising (its mean up 4.2e-4 over its last 2,500 iterations), |Cp|
+    4.2e-6 against the outer boundary, the axis's first cell 6.7% above
+    pitot's. Level 1: 40,000 iterations (3,441 s), residual 1e-9.09
+    (first at or below 1e-9 at 39,300), falling about 0.3 decades every
+    2,500 iterations; drag 0.06360527, its range over its last quarter
+    2.2e-8 (3.5e-7 of it), the means of its last two eighths 8.9e-9
+    apart, 0.40 of the range; |Cp| against the outer boundary 8.4e-9,
+    the shock's reach 0.69, the outlet's least Mach 1.27 (none of R3's
+    shock and boundary checks failing, so no widening), the axis's first
+    cell 1.9% above pitot's. As at K = 30, the drift fails R3's test,
+    the range Amendment 1's, and the stall rule never applied: under the
+    registered rules this level 1 does not count (`ofjudge.level_checks`
+    on its record says so), reported here and not a failure of the test.
+    Its residual history agrees with K = 30's to 0.01 decades at every
+    5,000-iteration save from 10,000 on (0.07 at 5,000).
+  - Against K = 30's: level 1's drag is 8.6e-9 (1.3e-7 of it) above
+    K = 30's, where K = 10 to 30 moved it 3.5e-6 (5.5e-5); level 0's is
+    7.6e-6 (1.2e-4) below, as K = 10 to 30 moved it 8.7e-6 (1.4e-4),
+    but level 0 is not converged (its drag still moving 4.2e-4 every
+    2,500 iterations), so its difference is between unfinished states.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
