@@ -2745,6 +2745,20 @@ Amendment 3).
     over those, 0.0635343179, is 1.3e-9 from K = 30's cycle's mean
     over its last quarter. (`openfoam/trials/L4x/M03-C-K100.csv` and
     `.out`.)
+    Running on (107,200 to 111,400): a container restart stopped the
+    first segment at 107,890; the run went on from its 107,800 save,
+    and the records past that save are not used. Its residual (means of
+    its log per 200 iterations) fell to 1e-3.60 by 108,000, rose to
+    1e-3.31 by 108,600, then fell again to 1e-4.08 by 110,400 and more
+    slowly since, to 1e-4.20 at the end. The mean of its log over its
+    last 1,000 iterations, -4.17, is 0.27 decades below the 1,000
+    before, so it is still falling and runs on. Its drag rose slowly to
+    0.0635343301 at 111,400, its range over the last 1,000 iterations
+    1.1e-9 (1.7e-8 of it); the mean over those, 0.0635343297, is
+    1.3e-8 above K = 30's cycle's mean over its last quarter, and the
+    drift per 200 iterations, 7e-11 at 110,400, has grown to 3.3e-10 at
+    the end. (`openfoam/trials/L4x/M03-D-K100.csv`, cut at its 107,800
+    save, `M03-E-K100.csv` and their `.out`.)
 - Next: the larger-K trial. V4's level 4 and V4's verdict, the last of
   V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
