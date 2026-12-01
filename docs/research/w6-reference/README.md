@@ -2865,7 +2865,42 @@ Amendment 3).
     rule does not hold yet (its history's last quarter still holds the
     residuals above 1e-9 before 136,460).
     (`openfoam/trials/L4x/M03-O-K100.csv` and `.out`.)
-- Next: the larger-K trial. V4's level 4 and V4's verdict, the last of
-  V1 to V5, wait on it and what follows; then the W6 cases and the
-  hold-out. No W6 case runs and nothing is served before then: every
-  capped nose stays refused.
+  - K = 100, the end (145,000 to 148,800, 2026-12-01): **the stall rule
+    holds at the 148,800 save**, the first save where it could, on the
+    history from 100,000 (4,880 records): every residual of its last
+    quarter (from 136,610) is at most 1e-9.01, the drag's range over
+    that quarter is 1.1e-12 (1.7e-11 of the drag) and the means of its
+    last two eighths differ by 3.5e-13 (5.6e-12 of it), against the
+    rule's 1e-9. Its residual stayed level near 1e-9.15 to the end
+    (1e-9.14 at 148,800); it did not reach the target 1e-10. The run
+    ends there, by the terms. (`openfoam/trials/L4x/M03-P-K100.csv` and
+    `.out`; the stall rule applied at every save from 145,000, it first
+    holds at 148,800.)
+  - The record's checks on the 148,800 save
+    (`openfoam/trials/l4xcheck.py`, which reproduces the K = 30 level
+    4 record at 100,000 field for field and its wall file byte for
+    byte; `openfoam/trials/L4x/M03-P-K100-148800.json` and
+    `-wall.csv`): drag 0.0635343371 (from the wall's faces), 1.7e-8
+    (2.7e-7 of it) above K = 30's level 4 at 100,000 and 2.0e-8 above
+    K = 30's cycle's mean over its last quarter. |Cp| against the outer
+    boundary 9.0e-13, the shock's reach 0.66, the outlet's least Mach
+    1.27, the axis's first cell's total pressure 0.62% above pitot's
+    (K = 30's: 0.63%); R3's boundary checks find nothing. From the
+    margin test's level 3 (K = 30) the drag falls by 4.73e-6 (7.4e-5
+    of it; K = 30's level 4: 4.75e-6), the regions' change is 8.0e-6
+    (K = 30's: 8.0e-6), 0.41 of level 2 to 3's.
+  - So, by the terms: **K = 60 still cycles; K = 100 ends the cycle**
+    on W6's smallest cap at the Mach number of the cycle found. Its
+    margin is the largest K tried that still cycles, 60: K = 100 is
+    1.67 times it (K = 30 was 1.5 times K = 20, which cycled on the
+    trial's cap, and failed on this one). What this does not show: it
+    ran from K = 30's cycling level 4, not from level 3 at K = 100 as
+    the scheme would run it, and levels 0 to 3 were not run at K = 100
+    (K moves the coarse levels: from K = 10 to 30 this case's level 1
+    drag moved 5.5e-5 of it and level 0's 1.4e-4), so the level 3 to 4
+    step above mixes two K. K = 100 is not adopted on this alone; the
+    choice goes to the owner.
+- Next: the owner's choice on K = 100. V4's level 4 and V4's verdict,
+  the last of V1 to V5, wait on it and what follows; then the W6 cases
+  and the hold-out. No W6 case runs and nothing is served before then:
+  every capped nose stays refused.
