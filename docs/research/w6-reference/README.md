@@ -2954,6 +2954,27 @@ Amendment 3).
     7.6e-6 (1.2e-4) below, as K = 10 to 30 moved it 8.7e-6 (1.4e-4),
     but level 0 is not converged (its drag still moving 4.2e-4 every
     2,500 iterations), so its difference is between unfinished states.
+  - Level 2 at K = 100 counts. Its residual fell to 1e-9.6 by 20,000
+    iterations and then stayed between 1e-9.61 and 1e-9.85 (K = 30's:
+    1e-9.59 to 1e-9.85); the stall rule stopped it at the 30,000 save
+    (30,030 iterations; about 6,900 s over two windows, the first
+    stopping at its 11,645 save and the second going on from it), drag
+    0.0635526821, its range over its last quarter 1.0e-11 (1.6e-10 of
+    it) and drift 3.7e-12, 0.37 of the range. As K = 30's did,
+    `ofjudge.level_checks` takes it with Amendment 1's charge: an
+    iterative error of 3.0e-8 (4.6e-7 of the drag), no check failing.
+    |Cp| against the outer boundary 1.2e-11, the shock's reach 0.69,
+    the outlet's least Mach 1.27, the axis's first cell 0.65% above
+    pitot's (K = 30's 0.62%). The drag from level 1 to level 2 fell by
+    5.26e-5 (8.3e-4 of it; K = 30's 5.2e-5).
+  - Against K = 30's: level 2's drag is 8.9e-7 (1.4e-5 of it) below
+    K = 30's, a hundred times level 1's difference (1.3e-7) and 30
+    times either level's iterative error. So from K = 30 to 100 the
+    limiter moves this case's drag little on level 1's cells and more on
+    level 2's, half their size. Whether that grows or shrinks at
+    levels 3 and 4 is part of what the test reports; K's effect on the
+    value is not what it judges (that is the check runs' part, if it
+    passes).
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
