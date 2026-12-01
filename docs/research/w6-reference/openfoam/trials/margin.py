@@ -1,12 +1,13 @@
 """
-K = 30's margin (the owner's choice, 2026-11-28): a capped case's levels 0 to 4
-with the registered settings but the limiter's K = 30, run as the registered
+K = 30's margin (the owner's choice, 2026-11-28), and K = 100's (2026-12-01): a
+capped case's levels 0 to 4 with the registered settings but the limiter's K
+(30 unless K=<K> is given), run as the registered
 runner runs a check (ofref.run_registered, then ofref.run_level4): levels 0 to
 3 coarsest first, a level 1 to 3 that fails R3's shock or boundary checks
 sending the case to a domain 1.25 times wider (at most twice, the earlier
 attempt kept as <root>.try1, .try2), then level 4 from level 3.
 
-    python3 -I margin.py <root> <shape> <calibers> <ratio> <mach>
+    python3 -I margin.py <root> <shape> <calibers> <ratio> <mach> [K=<K>]
 
 LADDER_DEADLINE (seconds since the epoch): stop at a save before then (exit 3);
 run the same command again to go on.
@@ -17,7 +18,8 @@ import w6ref, ofref
 
 base, shape = sys.argv[1], sys.argv[2]
 cal, ratio, mach = float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
-ST = dict(ofref.REGISTERED, grad="cellVenkatakrishnan Gauss linear 30")  # the one change
+K = int(sys.argv[6].split("=", 1)[1]) if len(sys.argv) > 6 and sys.argv[6].startswith("K=") else 30
+ST = dict(ofref.REGISTERED, grad=f"cellVenkatakrishnan Gauss linear {K}")  # the one change
 deadline = float(os.environ["LADDER_DEADLINE"]) if "LADDER_DEADLINE" in os.environ else None
 
 

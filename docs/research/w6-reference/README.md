@@ -2900,7 +2900,37 @@ Amendment 3).
     drag moved 5.5e-5 of it and level 0's 1.4e-4), so the level 3 to 4
     step above mixes two K. K = 100 is not adopted on this alone; the
     choice goes to the owner.
-- Next: the owner's choice on K = 100. V4's level 4 and V4's verdict,
-  the last of V1 to V5, wait on it and what follows; then the W6 cases
-  and the hold-out. No W6 case runs and nothing is served before then:
-  every capped nose stays refused.
+- The owner was given the larger-K trial's result (2026-12-01) with four
+  choices: test K = 100's margin as K = 30's was tested, amend with
+  K = 100 now, trial a larger K first, or stop. **They chose the K = 100
+  margin test.** The test, set before it runs:
+  - The case: K = 30's margin test's, the tangent ogive of 4 calibers at
+    r_n/R 0.03 (W6's smallest cap) at Mach 1.3 (the Mach number of the
+    cycle found).
+  - The run: the registered settings with the one change K = 100, levels
+    0 to 4 from the start, as K = 30's were run and as the registered
+    runner runs a check (`openfoam/trials/margin.py <root> ogive 4 0.03
+    1.3 K=100`: levels 0 to 3 coarsest first, widened as R3 says if a
+    level 1 to 3 fails its shock or boundary checks, then level 4 from
+    level 3, on 1, 1, 1, 2 and 4 processes, with the registered limits
+    30,000, 40,000, 60,000, 60,000 and 100,000). Nothing starts from a
+    K = 30 state. Its settings' hash (7a8b73a8...) differs from K = 30's
+    only by K; `margin.py` without K still gives K = 30's (2b3bb2e9...,
+    as recorded). Records in `openfoam/trials/M03K100/`.
+  - It passes if level 4 converges or stalls by 100,000; it fails if
+    level 4 reaches 100,000 having done neither, or if no level 4 can
+    run (a level fails, or R3's checks still fail after two widenings).
+    It is judged on level 4, as K = 30's was: a level 1 to 3 that ends
+    at its limit is reported (and whether the registered rules count
+    it), not a failure of the test. Either way it is reported in full:
+    each level's iterations, drag, range and R3's checks, and each
+    level's drag against K = 30's.
+  - If it passes, Amendment 4 (K = 100 on every level and run) is
+    drafted and reviewed independently before use; then every check
+    runs again (V1 to V5, with V4's level 4) and five new blind checks
+    are made, their answers unseen. If it fails, the choice goes back to
+    the owner.
+- Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
+  of V1 to V5, wait on it and what follows; then the W6 cases and the
+  hold-out. No W6 case runs and nothing is served before then: every
+  capped nose stays refused.
