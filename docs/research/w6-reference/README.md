@@ -2819,6 +2819,17 @@ Amendment 3).
     is 2.0e-8 above K = 30's cycle's mean over its last quarter. The
     stall rule does not hold: its residual is still above 1e-9.
     (`openfoam/trials/L4x/M03-K-K100.csv` and `.out`.)
+    130,600 to 134,200: its residual fell steadily, 0.2 decades per
+    1,000 iterations (means of its log per 400 iterations -8.01, -8.09,
+    -8.17, -8.25, -8.34, -8.42, -8.50, -8.58, -8.66), to 1e-8.70 at the
+    end. The mean of its log over its last 1,000 iterations, -8.60, is
+    0.20 decades below the 1,000 before, so it runs on. Its drag's rise
+    slowed further, from 2e-12 per 400 iterations to 2e-13, to
+    0.06353433708 at 134,200; its range over the last 1,000 iterations
+    is 6.9e-13 (1.1e-11 of it), and the mean over those is 2.1e-8
+    above K = 30's cycle's mean over its last quarter. The stall rule
+    does not hold: its residual is still above 1e-9.
+    (`openfoam/trials/L4x/M03-L-K100.csv` and `.out`.)
 - Next: the larger-K trial. V4's level 4 and V4's verdict, the last of
   V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
