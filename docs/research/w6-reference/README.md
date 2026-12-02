@@ -3011,7 +3011,7 @@ Amendment 3).
     10,270 the drag falls smoothly (0.06353448 to 0.06353441, about
     3.0e-8 every 1,000 iterations, slowing), and with its trend taken
     out what is left has an rms of 1.4e-10 and none of the cycle's
-    periods, against K = 30's 2.5e-8 at 63 to 104 iterations over the
+    periods, against K = 30's 2.5e-8 at 57 to 104 iterations over the
     same iterations. A flat residual over a drag still moving one way is
     a slow change still under way, not yet a floor. Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
