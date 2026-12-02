@@ -3026,9 +3026,10 @@ Amendment 3).
     1e-5.80. The drag has all but stopped: its mean over 21,010 to
     21,500 is 2.6e-11 below the 500 before's, and over 21,510 to 21,850
     5e-12 above it, at 0.0635343363 (the larger-K trial's level 4
-    ended at 0.0635343371, 1.3e-8 of it above). Still no cycle: with its trend taken out, the drag over
-    18,170 to 21,850 has an rms of 2.4e-11. Not a result: whether the
-    residual's fall goes on to 1e-9 is what the test waits on.
+    ended at 0.0635343371, 1.3e-8 of it above). Still no cycle: with
+    its trend taken out, the drag over 18,170 to 21,850 has an rms of
+    2.4e-11. Not a result: whether the residual's fall goes on to 1e-9
+    is what the test waits on.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
