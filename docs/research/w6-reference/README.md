@@ -3042,6 +3042,13 @@ Amendment 3).
     every residual in the last quarter at or below 1e-9 and the drag's
     range over it at or below 1e-9 of itself (6.4e-11), so the drag's
     rise, now about that much every 500, has to stop as well.
+    To 30,060: the residual has kept falling 0.10 to 0.11 decades per
+    500, to 1e-7.48. The drag's rise is slowing: its 500-iteration mean
+    rose 5.9e-11 over 24,510 to 25,000 and less each 500 since, each
+    rise 0.95 to 0.84 of the one before (the ratio itself falling), to
+    1.8e-11 over 29,510 to 30,000. The drag is at 0.0635343370, 1e-10
+    below the larger-K trial's 0.0635343371. With a quadratic trend
+    taken out, its rms over 25,930 to 30,060 is 5.3e-13. Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
