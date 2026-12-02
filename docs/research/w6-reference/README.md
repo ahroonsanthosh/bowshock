@@ -2996,6 +2996,15 @@ Amendment 3).
     above gave the outlet's least Mach as 1.27; its record's 1.2649 is
     1.26, corrected there.)
   - Level 4 started from level 3 on 4 processes (2026-12-02 03:45 UTC).
+    So far (to 7,160 iterations, about 1.8 s each) it does not do what
+    K = 30's did. To 2,000 the two residual histories agree to 0.03
+    decades at every 250th iteration; by 3,000 they part (1e-0.80
+    against K = 30's 1e-0.66). K = 30's then flattened (from 11,500 to
+    its limit between 1e-0.80 and 1e-0.86), while K = 100's has kept
+    falling, the mean of its log 1e-1.16 over 3,500 to 4,000, 1e-1.68
+    over 4,500 to 5,000, 1e-1.86 over 5,500 to 6,000 and 1e-2.15 over
+    6,500 to 7,000. Not yet a result: the test runs on to 100,000 or
+    until level 4 converges or stalls.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
