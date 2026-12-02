@@ -3030,6 +3030,18 @@ Amendment 3).
     its trend taken out, the drag over 18,170 to 21,850 has an rms of
     2.4e-11. Not a result: whether the residual's fall goes on to 1e-9
     is what the test waits on.
+    To 25,920: the residual's fall stopped slowing at 21,500 and has
+    held at about 0.10 decades per 500 since (0.11 over 24,510 to
+    25,500), to 1e-6.63. The drag's 500-iteration mean was lowest over
+    21,010 to 21,500 (0.0635343363) and has risen since, by 3.1e-11
+    over 22,010 to 22,500 and 5.4e-11 to 6.0e-11 per 500 from 23,000,
+    to 0.0635343368 (4.2e-10 above the lowest mean, 6.6e-9 of it),
+    moving back toward the larger-K trial's 0.0635343371. Still no
+    cycle: with a quadratic trend taken out, the drag over 21,860 to
+    25,920 has an rms of 4.5e-12. Not a result. The stall rule needs
+    every residual in the last quarter at or below 1e-9 and the drag's
+    range over it at or below 1e-9 of itself (6.4e-11), so the drag's
+    rise, now about that much every 500, has to stop as well.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
