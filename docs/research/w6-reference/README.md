@@ -3057,6 +3057,21 @@ Amendment 3).
     rule's 1e-9 of itself (6.4e-11). The drag is 0.0635343371, the
     larger-K trial's value to the ten digits that trial gave. Not a
     result.
+    To 38,890: the residual first reached 1e-9 at 38,340, and every
+    record since is at or below it; it is at 1e-9.05. Its fall is
+    slowing (the mean of its log per 500 iterations 0.11 decades below
+    the 500 before over 35,010 to 35,500, then 0.09, 0.09, 0.08, 0.07,
+    0.07, and 0.05 over 38,010 to 38,500), as the larger-K trial's did
+    just below 1e-9 before it levelled near 1e-9.15. The drag has
+    stopped rising: its 500-iteration means rose 2.6e-12 over 34,010 to
+    34,500 and 2.1e-13 over 38,010 to 38,500, and its range over 34,440
+    to 38,890 is 6.5e-12; it is 0.06353433708, the trial's value to the
+    eleven digits that trial gave. The stall rule is first checked at
+    the 50,000 save, but it cannot hold there: that save's last quarter
+    (1,250 records, from 37,510) holds 83 records above 1e-9 (the last
+    at 38,330). The first save at which it can hold is 55,000 (its last
+    quarter from 41,260), if no record from there on is above 1e-9; it
+    ends sooner if the residual reaches 1e-10. Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
