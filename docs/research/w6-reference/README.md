@@ -3023,11 +3023,10 @@ Amendment 3).
     by 16,500, and since then has fallen steadily, fastest near 19,000
     and more slowly since (its mean over each 500 iterations 0.15
     decades below the 500 before at 19,000, 0.11 at 21,500), to
-    1e-5.80. The drag has all but
-    stopped: its mean over each 500 iterations moved 2.6e-11 over
-    20,500 to 21,000 and less than 1e-11 since, at 0.0635343363 (the
-    larger-K trial's level 4 ended at 0.0635343371, 1.3e-8 of it
-    above). Still no cycle: with its trend taken out, the drag over
+    1e-5.80. The drag has all but stopped: its mean over 21,010 to
+    21,500 is 2.6e-11 below the 500 before's, and over 21,510 to 21,850
+    5e-12 above it, at 0.0635343363 (the larger-K trial's level 4
+    ended at 0.0635343371, 1.3e-8 of it above). Still no cycle: with its trend taken out, the drag over
     18,170 to 21,850 has an rms of 2.4e-11. Not a result: whether the
     residual's fall goes on to 1e-9 is what the test waits on.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
