@@ -3005,6 +3005,15 @@ Amendment 3).
     over 4,500 to 5,000, 1e-1.86 over 5,500 to 6,000 and 1e-2.15 over
     6,500 to 7,000. Not yet a result: the test runs on to 100,000 or
     until level 4 converges or stalls.
+    To 10,270: the residual fell to 1e-3.1 by 8,000 and since 8,500 has
+    stayed between 1e-3.16 and 1e-3.25, six decades above the stall
+    rule's 1e-9. That is not the cycle K = 30 showed: over 8,500 to
+    10,270 the drag falls smoothly (0.06353448 to 0.06353441, about
+    3.0e-8 every 1,000 iterations, slowing), and with its trend taken
+    out what is left has an rms of 1.4e-10 and none of the cycle's
+    periods, against K = 30's 2.5e-8 at 63 to 104 iterations over the
+    same iterations. A flat residual over a drag still moving one way is
+    a slow change still under way, not yet a floor. Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
