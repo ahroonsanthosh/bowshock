@@ -3019,6 +3019,16 @@ Amendment 3).
     over 14,010 to 14,290); the drag's mean over each 500 iterations
     keeps falling more slowly (by 1.5e-8 to 9,000, 4.2e-9 to 14,000),
     0.0635343500 over 14,010 to 14,290. Not a result.
+    To 21,850: the residual reached 1e-4.76 by 15,000, rose to 1e-4.48
+    by 16,500, and since then has fallen steadily but more slowly each
+    500 iterations (its mean down 0.14 decades over 17,000 to 17,500,
+    0.08 over 21,500 to 21,850), to 1e-5.80. The drag has all but
+    stopped: its mean over each 500 iterations moved 2.6e-11 over
+    20,500 to 21,000 and less than 1e-11 since, at 0.0635343363 (the
+    larger-K trial's level 4 ended at 0.0635343371, 1.3e-8 of it
+    above). Still no cycle: with its trend taken out, the drag over
+    18,170 to 21,850 has an rms of 2.4e-11. Not a result: whether the
+    residual's fall goes on to 1e-9 is what the test waits on.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
