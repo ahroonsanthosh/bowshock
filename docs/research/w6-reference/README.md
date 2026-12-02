@@ -3020,9 +3020,10 @@ Amendment 3).
     keeps falling more slowly (by 1.5e-8 to 9,000, 4.2e-9 to 14,000),
     0.0635343500 over 14,010 to 14,290. Not a result.
     To 21,850: the residual reached 1e-4.76 by 15,000, rose to 1e-4.48
-    by 16,500, and since then has fallen steadily but more slowly each
-    500 iterations (its mean down 0.14 decades over 17,000 to 17,500,
-    0.08 over 21,500 to 21,850), to 1e-5.80. The drag has all but
+    by 16,500, and since then has fallen steadily, fastest near 19,000
+    and more slowly since (its mean over each 500 iterations 0.15
+    decades below the 500 before at 19,000, 0.11 at 21,500), to
+    1e-5.80. The drag has all but
     stopped: its mean over each 500 iterations moved 2.6e-11 over
     20,500 to 21,000 and less than 1e-11 since, at 0.0635343363 (the
     larger-K trial's level 4 ended at 0.0635343371, 1.3e-8 of it
