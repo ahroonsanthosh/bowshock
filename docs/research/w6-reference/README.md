@@ -2616,7 +2616,7 @@ Amendment 3).
     quarter 4.7e-13 (7.3e-12 of it) and drift 1.5e-14: R3's iterative
     rule takes it, its iterative error the range. |Cp| against the outer
     boundary 4.6e-13, the shock's reach 0.67, the outlet's least Mach
-    1.27, the axis's first cell 0.57% above pitot's. A container restart
+    1.26, the axis's first cell 0.57% above pitot's. A container restart
     stopped it once; it went on from its 5,000 save, as the runner
     resumes any level. The drag from level 2 to level 3 fell by 1.45e-5
     (2.3e-4 of it), 3.6 times less than from level 1 to level 2.
@@ -2975,6 +2975,27 @@ Amendment 3).
     levels 3 and 4 is part of what the test reports; K's effect on the
     value is not what it judges (that is the check runs' part, if it
     passes).
+  - Level 3 at K = 100 (2 processes) counts. Its residual fell about
+    0.6 decades every 2,500 iterations, reaching 1e-9 at 27,960 (K = 30:
+    30,370), and from 30,000 stayed between 1e-9.31 and 1e-9.51 (K = 30:
+    1e-9.33 to 1e-9.52). The stall rule stopped it at the 40,000 save
+    (K = 30 at 45,000; about 22,500 s over four windows and a fifth that
+    a container restart cut short after 40 s, each going on from the
+    last save, which was checked complete on both processors first).
+    Drag 0.0635384475, its range over its last quarter 4.2e-13 (6.6e-12
+    of it) and drift 3.4e-14, 0.08 of the range: R3's iterative rule
+    takes it, its iterative error the range (`ofjudge.level_checks`, no
+    check failing). |Cp| against the outer boundary 5.3e-13, the
+    shock's reach 0.67, the outlet's least Mach 1.26, the axis's first
+    cell 0.62% above pitot's (K = 30's 0.57%). The drag from level 2 to
+    level 3 fell by 1.42e-5 (2.2e-4 of it; K = 30's 1.45e-5), 3.7 times
+    less than from level 1 to level 2 (K = 30's 3.6).
+  - Against K = 30's: level 3's drag is 6.2e-7 (9.8e-6 of it) below
+    K = 30's, less than level 2's 8.9e-7 (1.4e-5): from level 2 to 3
+    the difference K makes shrank by about 0.7. (K = 30's level 3 line
+    above gave the outlet's least Mach as 1.27; its record's 1.2649 is
+    1.26, corrected there.)
+  - Level 4 started from level 3 on 4 processes (2026-12-02 03:45 UTC).
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
