@@ -3014,6 +3014,11 @@ Amendment 3).
     periods, against K = 30's 2.5e-8 at 57 to 104 iterations over the
     same iterations. A flat residual over a drag still moving one way is
     a slow change still under way, not yet a floor. Not a result.
+    To 14,290: from 10,500 the residual fell again, steadily, about
+    0.35 decades every 1,000 iterations, to 1e-4.61 (its mean 1e-4.55
+    over 14,010 to 14,290); the drag's mean over each 500 iterations
+    keeps falling more slowly (by 1.5e-8 to 9,000, 4.2e-9 to 14,000),
+    0.0635343500 over 14,010 to 14,290. Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
