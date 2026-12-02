@@ -3049,6 +3049,14 @@ Amendment 3).
     1.8e-11 over 29,510 to 30,000. The drag is at 0.0635343370, 1e-10
     below the larger-K trial's 0.0635343371. With a quadratic trend
     taken out, its rms over 25,930 to 30,060 is 5.3e-13. Not a result.
+    To 34,430: the residual still falls 0.10 decades per 500, to
+    1e-8.36; no record yet at or below 1e-9. The drag's rises keep
+    shrinking faster, each 0.83 to 0.78 of the one before from 30,500,
+    to 3.3e-12 over 33,510 to 34,000 and 2.4e-12 over 34,010 to 34,430.
+    Its range over 30,070 to 34,430 is 5.8e-11, already under the stall
+    rule's 1e-9 of itself (6.4e-11). The drag is 0.0635343371, the
+    larger-K trial's value to the ten digits that trial gave. Not a
+    result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
