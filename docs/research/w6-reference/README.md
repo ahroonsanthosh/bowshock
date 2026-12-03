@@ -3092,6 +3092,11 @@ Amendment 3).
     The residual is not falling toward 1e-10, so the level runs on to
     the 55,000 save, the first at which the stall rule can hold. Not a
     result.
+    To 49,510: the residual stays level (the mean of its log per 500
+    iterations between -9.14 and -9.17), at 1e-9.16; the highest
+    record from 41,260 is 1e-9.11 (at 48,780), so the margin is still
+    0.11 decades. The drag is level at 0.06353433708: its range since
+    40,000 is 4.8e-13 (7.6e-12 of it). Not a result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
