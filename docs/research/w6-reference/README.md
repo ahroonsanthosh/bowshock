@@ -3097,7 +3097,63 @@ Amendment 3).
     record from 41,260 is 1e-9.11 (at 48,780), so the margin is still
     0.11 decades. The drag is level at 0.06353433708: its range since
     40,000 is 4.8e-13 (7.6e-12 of it). Not a result.
-- Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
-  of V1 to V5, wait on it and what follows; then the W6 cases and the
-  hold-out. No W6 case runs and nothing is served before then: every
-  capped nose stays refused.
+    At the 50,000 save the stall rule was checked and did not hold, as
+    foreseen: that save's last quarter (from 37,510) held 83 records
+    above 1e-9.
+  - **Level 4 at K = 100 counts: the stall rule stopped it at the 55,000
+    save, the first at which it could hold (2026-12-03 06:17 UTC).**
+    55,000 iterations from level 3 on 4 processes, about 95,000 s of
+    solver time over 16 runs, each going on from the last save, checked
+    complete on all four processors first (one run cut by a container
+    restart at 43,442 and gone on from the 40,000 save). Its residual
+    first reached 1e-9 at 38,340 and levelled near 1e-9.16; it never
+    reached 1e-10. Over the stall rule's last quarter (from 41,260,
+    1,375 records) every record is between 1e-9.20 and 1e-9.11 (the
+    highest 1e-9.105, at 48,780), 0.105 decades inside the rule's 1e-9,
+    more than the 0.07 by which the restart moved the records it
+    reran. Drag 0.0635343371 (0.06353433708), its range over its last
+    quarter 5.4e-13 (8.5e-12 of it) and drift 9.0e-14, 0.17 of the
+    range: R3's iterative rule takes it, its iterative error the range
+    (`ofjudge.level_checks` on its record, no check failing; the faces'
+    drag and OpenFOAM's force 1.6e-12 of it apart). |Cp| against the
+    outer boundary 6.8e-13, the shock's reach 0.66, the outlet's least
+    Mach 1.27, the axis's first cell 0.62% above pitot's (K = 30's
+    0.63%). The drag from level 3 to level 4 fell by 4.11e-6 (6.5e-5
+    of it), 3.5 times less than from level 2 to level 3. (Records in
+    `openfoam/trials/M03K100/L4/`; its seed is level 3's solution, by
+    their hashes.)
+  - It is the state the larger-K trial reached from the other side: its
+    drag by OpenFOAM's force at 55,000 is 1.7e-14 (2.7e-13 of it) from
+    the trial's at its 148,800 stall, the last digit that trial's file
+    gives. That trial started from K = 30's cycling level 4 at 100,000;
+    this run from its own level 3 at K = 100.
+  - Against K = 30's: level 4's drag is 2.0e-8 (3.2e-7 of it) above the
+    mean of K = 30's level 4 over its last quarter (1.7e-8 above that
+    record's drag), inside the range K = 30's cycle swept there
+    (1.0e-7): K = 30's level 4 did not settle, so the difference is not
+    resolved below that cycle. By level, K = 100's drag against K =
+    30's: level 0 7.6e-6 below (neither converged), level 1 8.6e-9
+    above, level 2 8.9e-7 below, level 3 6.2e-7 below, level 4 2.0e-8
+    above (against K = 30's cycle's mean).
+  - Each level, in short (iterations; how it stopped; drag; its range
+    over its last quarter; R3's checks): level 0, 30,000, at its limit,
+    0.0631538, 1.5e-3, not a level used; level 1, 40,000, at its limit,
+    0.06360527, 2.2e-8, does not count under the registered rules (as
+    at K = 30); level 2, 30,030, the stall rule at 30,000, 0.0635526821,
+    1.0e-11, counts with Amendment 1's charge (3.0e-8); level 3,
+    40,000, the stall rule, 0.0635384475, 4.2e-13, counts; level 4,
+    55,000, the stall rule, 0.0635343371, 5.4e-13, counts. No level 1
+    to 3 failed R3's shock or boundary checks, so the domain was never
+    widened.
+  - **The K = 100 margin test passes**: level 4 stalled by 100,000, at
+    55,000, by the terms set before it ran. It shows this for this one
+    case, the one where K = 30's level 4 cycled; whether every check's
+    level 4 settles at K = 100 is for the check runs to show. By the
+    terms, Amendment 4 (K = 100 on every level and run) is now drafted
+    and reviewed independently before use; then every check runs again
+    (V1 to V5, with V4's level 4) and five new blind checks are made,
+    their answers unseen.
+- Next: Amendment 4, drafted and reviewed independently before use; then
+  V1 to V5 again at K = 100 (V4 with its level 4) and five new blind
+  checks; then the W6 cases and the hold-out. No W6 case runs and
+  nothing is served before then: every capped nose stays refused.
