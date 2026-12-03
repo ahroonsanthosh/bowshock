@@ -1110,10 +1110,13 @@ def _run_levels(spec, run_dir, settings, np_, deadline):
 # settings, levels 0 to 3 (4 where R4's fallback or V4 asks), on these
 # numbers of processes.
 
+# Amendment 4 (README, "OpenFOAM's registration"): the limiter's K is 100 on
+# every level and run (registered 10, under which the K = 10 runs in
+# runs-of-K10/ were made).
 REGISTERED = {"solver": "shockFluidHeun", "libs": ["libcellVenkatakrishnanGrad.so"], "flux": "Kurganov",
               "recon": "linearUpwind",
               "reconstruct": {"rho": "linearUpwind grad(rho)", "U": "linearUpwind grad(U)", "T": "linearUpwind grad(T)"},
-              "grad": "cellVenkatakrishnan Gauss linear 10", "outer": 2, "maxCo": 0.5, "smoothing": 0.02,
+              "grad": "cellVenkatakrishnan Gauss linear 100", "outer": 2, "maxCo": 0.5, "smoothing": 0.02,
               "target": -10, "iters": [30000, 40000, 60000, 60000, 100000], "checkpoint": 5000}
 PROCESSES = [1, 1, 1, 2, 4]
 
@@ -1127,6 +1130,9 @@ FLAT_TO = 0.125
 # tangent ogives on V3's H grid, by name: (calibers, Mach number).
 BLIND = {"B-ogive3M1.35": (3, 1.35), "B-ogive3M3": (3, 3.0), "B-ogive5M1.3": (5, 1.3), "B-ogive5M2": (5, 2.0),
          "B-ogive5M3": (5, 3.0)}
+# Amendment 4: five new blind checks, as Amendment 3's: (calibers, Mach number).
+BLIND2 = {"B2-ogive4M1.3": (4, 1.3), "B2-ogive4M2": (4, 2.0), "B2-ogive4M3": (4, 3.0), "B2-ogive3M2.5": (3, 2.5),
+          "B2-ogive5M1.6": (5, 1.6)}
 
 
 def registered_build(name):
@@ -1135,8 +1141,8 @@ def registered_build(name):
     for shape, cal, ratio, M, _ in judge.cases():
         if judge.tag(shape, cal, ratio, M) == name:
             return judge.registered(name, shape, cal, ratio, M)
-    if name in BLIND:
-        cal, M = BLIND[name]
+    if name in BLIND or name in BLIND2:
+        cal, M = BLIND.get(name) or BLIND2[name]
         return lambda w: dict(w6ref.sharp_spec("ogive", cal, M, w), flatTo=FLAT_TO)
     build = judge.registered(name)
     if name.startswith(("V1-", "V3-")):

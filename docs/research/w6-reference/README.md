@@ -32,6 +32,7 @@ set-up trials and its registration are below.
 | `ofjudge.py` | OpenFOAM's verdict, as its registration below says, from the committed records only (it reuses `judge.py`'s estimate and checks) |
 | `ofqueue.sh` | OpenFOAM's registered runs in turn inside one two-hour window (`ofref.py case` for each; a finished run is not run again, a stopped one goes on from its last save) |
 | `runs-of/` | OpenFOAM's registered runs, as they finish as they finish: per run and level `record.json` (with the level's start, seed, limit, builds and files' hashes), `monitor.csv` (the residual and drag every tenth iteration) and `wall.csv` (the wall's faces, their Cp and total pressure), each written when its level finishes; OpenFOAM's working files are not kept (`runs-of/.gitignore`) |
+| `runs-of-K10/` | OpenFOAM's registered runs at K = 10, moved unchanged from `runs-of/` by Amendment 4 (the same three records per level); judged under K = 10 in the sections below, and not judged now |
 | `openfoam/` | The solver module `shockFluidHeun` (`shockFluid` with Heun's two-stage step) and the gradient scheme `cellVenkatakrishnanGrad` (Venkatakrishnan's limiter with its smoothing term), with their build steps; `trials/` holds the set-up trials' scripts |
 | `queue.sh` | SU2's cases in order inside one two-hour background window; a case goes on from its first unfinished level (each finished level keeps its record, `L*/record.json`, with the hashes of the case's spec and of the level's solution file, both checked before the next level starts from it; a level whose SU2 was killed keeps none), one process per case (a lock the tool and SU2 hold), and no level starts that the window could not see finish (a start condition only) |
 | `trials-r2/` | Revision 2's trials (below): `trial.py` runs each candidate setting on the trial case and applies the trial rules; `runs/` holds the records, as `runs/` does for the registered cases. `w6ref.py` takes two optional settings for them (`grad`, `limiterIter`); without them it writes SU2's file byte for byte as before |
@@ -1807,6 +1808,188 @@ account of the U_total change; the cost of the factor where U_total sets
 the grid part; the severely non-orthogonal faces of levels 0 and 1; the
 blind checks' two ratios in the judge's output; and the State section.
 
+### Amendment 4 (2026-12-03, after the K = 100 margin test passed; the owner's decision; a draft, to be reviewed independently before use)
+
+Made after results, and said so. The owner chose the K = 100 margin
+test (2026-12-01) on terms set before it ran: if it passed, this
+amendment (K = 100 on every level and run) is drafted and reviewed
+independently before use; then every check runs again (V1 to V5, with
+V4's level 4) and five new blind checks are made, their answers unseen.
+It passed on 2026-12-03 (OpenFOAM's checks, the K = 100 margin test).
+When it was made, under K = 10 V1 to V3, V5 and Amendment 3's five
+blind checks had passed (V3 and V1 at Mach 3 under Amendment 3), V4's
+level 4 and every W6 case had not run, and no check, blind check or W6
+case had run at any K but 10.
+
+**Change 1, the limiter.** O3's gradients are `cellVenkatakrishnan
+Gauss linear 100` (Venkatakrishnan's limiter with eps^2 = (100 h)^3)
+on every level, 0 to 4, of every run: the checks, the blind checks, the
+W6 cases and the hold-out. Nothing else in O3 changes
+(`ofref.REGISTERED`, whose settings' hash changes with it, as every
+record's must).
+
+The reason. On the level 4 trial's capped ogive at Mach 1.3 (r_n/R
+0.10), level 4 at K = 10 reached its limit of 100,000 having neither
+converged nor stalled: it cycled, its residual between 1e-1.46 and
+1e-1.34 and its drag swinging by up to 5e-7 either way (8e-6 of
+itself). By the registration no level 4 runs, V4's or R4's fallback,
+until a level 4 trial converges or stalls by 100,000 (O3), so V4 could
+not be judged and no W6 case could run. A smaller step does not damp
+the cycle (it belongs to the spatial scheme), and a larger K does: on
+that trial K = 20 still cycled and K = 30 converged to its residual
+floor (the trials on level 4's cycle, above). On K = 30's margin test
+(the 4-caliber ogive at r_n/R 0.03, W6's smallest cap, at Mach 1.3,
+levels 0 to 4 from the start) level 4 at K = 30 cycled to its limit.
+From that cycling state K = 60 still cycled and K = 100 ended the
+cycle (the larger-K trial). Run from the start as the registered runner
+runs a check, K = 100's levels 0 to 4 on the same case did what the
+scheme needs: levels 2 to 4 counted under the registered rules and
+level 4 stalled at 55,000 iterations (the K = 100 margin test).
+
+What was decided with what in view. K = 100 was chosen after K = 30's
+margin test and the larger-K trial, on the margin test's one case; the
+test that passed it had its terms set before it ran. No check, blind
+check or W6 case has run at K = 100: nothing in this amendment was
+chosen in view of any of their results at K = 100. Its margin is
+thin: K = 100 is 1.67 times the largest K seen to cycle (60, on the
+one case), and its level 4's residual sat 0.105 decades inside the
+stall rule's 1e-9.
+
+What it costs, and what it does not show.
+- It moves every level's drag. From K = 10 to 30 the screening cases'
+  levels 1 and 2 moved by up to 1.0e-3 of the drag and level 0 by up
+  to 3.4e-3 (the K = 30 screening, above); from K = 30 to 100 the
+  margin case's levels 1 to 4 moved by 1.3e-7, 1.4e-5, 9.8e-6 and
+  3.2e-7 of it (that last against K = 30's cycle's mean). Whether the
+  levels converge toward the exact drag as well at K = 100 as at K = 10
+  is what the checks below measure; nothing yet does.
+- Less limiting means larger overshoots at shocks, most on the coarse
+  levels, where eps (which grows as (K h)^1.5) is largest. K = 100's
+  eps is 31.6 times K = 10's on the same cell and 6.1 times K = 30's.
+  K = 30 was screened from the free stream on five cases, Mach 3's
+  hemisphere among them, and every level 1 and 2 converged; K = 100 has
+  run from the free stream only on the margin case, at Mach 1.3. The
+  set-up trials found that unlimited gradients do not survive Mach 3
+  (item 16). So K = 100 may fail to start a coarse level at Mach 3
+  (V5's hemisphere is the hardest case); a check that fails that way
+  fails (change 3).
+- It does not show that every level 4 settles. The margin case's level
+  4 floor was 1e-9.16, on W6's smallest cap at Mach 1.3; the
+  registration notes that floors rise about 0.3 decades a level and may
+  differ with the cap and the Mach number. A level 4 whose floor is
+  above 1e-9 runs to its limit and counts only by R3's iterative rule,
+  as registered (O3).
+- A restart is not exact. When a container restart cut a window short,
+  the rerun from the save before it differed from the lost run's records
+  by up to 0.07 decades in the residual and 1.2e-12 of the drag (the K =
+  100 margin test, above). Every level that runs over more than one
+  window carries differences of that size; a stall decision closer than
+  that to the rule's 1e-9 could go either way.
+- Time: every check runs again, the five earlier blind checks too, and
+  V4's level 4 on two cases (V2's at Mach 1.3 and 2); the margin case's
+  level 4 alone took about 95,000 s of solver time on four processes.
+
+**Change 2, which checks run.** Everything runs again at K = 100 from
+the free stream, judged exactly as before (R1 to R9, Amendments 1 to 3)
+except as change 3 says:
+- V1 (Mach 1.3 and 3), V2 (Mach 1.3, 2 and 3), V3 and V5 (Mach 2 and
+  3), each widened as R3 says; V4, with level 4 of V2 at Mach 1.3 and 2.
+- Amendment 3's five blind checks, which are checks under its change 3.
+  Their K = 10 results have been seen, so they are no longer blind, but
+  they are exact tests and K = 100 was not chosen in view of them; they
+  must pass as before.
+- Five new blind checks, whose results nobody has seen: sharp tangent
+  ogives on V3's H grid with Amendment 2's flat outer boundary
+  (`ofref.BLIND2`), judged as Amendment 3's are (`ofjudge.check_blind`),
+  against the method of characteristics' forebody pressure drag
+  (`moc-references.test.ts`, as for Amendment 3's).
+
+  | Check | Calibers | Mach | Tip half-angle; its shock; Mach on the tip cone | MOC drag on 320, 640, 1280 intervals | Reference (extrapolated) |
+  | --- | --- | --- | --- | --- | --- |
+  | B2-ogive4M1.3 | 4 | 1.3 | 14.25 deg; 53.25 deg; 1.10 | 0.064761794, 0.064761859, 0.064761871 | 0.064761875 |
+  | B2-ogive4M2 | 4 | 2 | 14.25 deg; 33.42 deg; 1.73 | 0.059353152, 0.059353515, 0.059353607 | 0.059353638 |
+  | B2-ogive4M3 | 4 | 3 | 14.25 deg; 24.66 deg; 2.54 | 0.054483681, 0.054483878, 0.054483926 | 0.054483941 |
+  | B2-ogive3M2.5 | 3 | 2.5 | 18.92 deg; 31.63 deg; 1.98 | 0.093688340, 0.093688589, 0.093688649 | 0.093688668 |
+  | B2-ogive5M1.6 | 5 | 1.6 | 11.42 deg; 40.10 deg; 1.44 | 0.041306874, 0.041307201, 0.041307283 | 0.041307310 |
+
+  - Chosen by a rule, before any of them ran: the 4-caliber ogive (the
+    fineness between W6's 3 and 5 that no sharp check has used) at W6's
+    three Mach numbers, and one each of 3 and 5 calibers at a Mach
+    number between W6's (3 calibers at 2.5, 5 calibers at 1.6; which
+    took which was an arbitrary choice, made before either ran). With
+    Amendment 3's five and V3, the sharp ogives then cover 3, 4 and 5
+    calibers at seven Mach numbers from 1.3 to 3. These five were the only
+    candidates computed: none was replaced after its reference, its
+    grids or anything else about it was seen.
+  - The references: the same code and run as Amendment 3's, which
+    reproduced Amendment 3's five references and V3's control
+    (0.098803408) to every digit. The changes fall by 3.9 to 5.3 per
+    halving (second order); the extrapolation is at most 3.1e-8 from the
+    1280-interval drag; moving the start line to 2.5e-4 L changes the
+    640-interval drags by 1.7e-9 to 1.0e-8; extrapolating at the
+    observed order instead moves them by at most 1.4e-9. They are good to
+    about 5e-8, as Amendment 3's.
+  - The grids pass `checkMesh` ("Mesh OK.") on every level 0 to 3, on
+    the first domain and widened once and twice (`checkMesh` on each grid
+    as `ofref.write_polymesh` writes it, `openfoam/trials/a4mesh.py`,
+    which reproduces Amendment 3's figures for B-ogive5M1.3). The largest skewness (the
+    lowest to the highest over levels 0 to 3) and the largest
+    non-orthogonality in degrees:
+
+    | Check | Widened 0 times | Once | Twice |
+    | --- | --- | --- | --- |
+    | B2-ogive4M1.3 | 1.58 to 2.05; 63.4 | 1.64 to 2.44; 68.2 | 1.83 to 2.78; 72.2 |
+    | B2-ogive4M2 | 1.08 to 1.21; 44.6 | 1.31 to 1.41; 50.9 | 1.47 to 1.60; 57.0 |
+    | B2-ogive4M3 | 0.83 to 0.90; 34.5 | 0.98 to 1.09; 40.6 | 1.15 to 1.29; 47.0 |
+    | B2-ogive3M2.5 | 1.23 to 1.38; 42.6 | 1.47 to 1.59; 49.0 | 1.69 to 1.83; 55.2 |
+    | B2-ogive5M1.6 | 1.17 to 1.26; 51.5 | 1.31 to 1.48; 57.5 | 1.41 to 1.81; 63.0 |
+
+    Amendment 2's bend (measured as Amendment 3 measured it,
+    `openfoam/trials/a4bend.py`, which reproduces its eight figures) is 21.9 degrees on B2-ogive4M1.3, 7.6
+    on B2-ogive4M2, 3.6 on B2-ogive4M3, 4.2 on B2-ogive3M2.5 and 14.4 on
+    B2-ogive5M1.6, none sharper than B-ogive5M1.3's 24.3. Widened twice,
+    B2-ogive4M1.3 has faces above 70 degrees of non-orthogonality (79,
+    327, 1,373 and 5,579 on levels 0 to 3), which `checkMesh` counts but
+    passes.
+  - What they do not test, as Amendment 3's do not: U on a capped or
+    blunt nose, U_cap, W6's C grids, a detached shock ahead of a
+    subsonic cap, a Von Karman nose. They test the scheme at K = 100,
+    and U's grid part, on flows where the exact drag is known.
+
+**Change 3, what decides.**
+- Before any W6 case runs, every check of change 2 must pass at K = 100:
+  V1 to V5 with V4's level 4, Amendment 3's five blind checks and the
+  five new ones. Their verdicts under K = 10 are kept, in the sections
+  below, as history; they decide nothing now. Amendment 3's change 3
+  applies to all ten blind checks (a blind check that gives no reference
+  fails, with no rerun, no level 4 and no other grid; all run and are
+  reported whatever the first give).
+- V5's reproduction test (O5: each level's drag against the set-up
+  trials' on the same domain) compared runs made with the same settings.
+  The trials ran at K = 10, so at K = 100 the comparison is not a
+  reproduction: it is reported, for information (what K moved), and not
+  judged. V5's other tests are unchanged.
+- If any check fails, the route goes back to the owner; no rule changed
+  in view of the results at K = 100 may be judged on them, and any later
+  rule needs new checks whose results are unseen when it is made.
+- Order: V5 at Mach 3 first, then V5 at Mach 2, where K = 100 is least
+  tried (change 1), so that a failure there is found before the rest
+  run; then the other checks and the blind checks, two at a time as
+  before; then V4's level 4; then the W6 cases and the hold-out.
+
+The records. The K = 10 runs move, unchanged, from `runs-of/` to
+`runs-of-K10/` (where the sections below name `runs-of/` for a K = 10
+run, read `runs-of-K10/`); `runs-of/` then holds the K = 100 runs as
+they finish.
+`ofjudge.py` judges only records whose settings' hash is the registered
+one, so it cannot judge a K = 10 record as a K = 100 one.
+
+The code: `ofref.py` (`REGISTERED`'s `grad`, `BLIND2`,
+`registered_build`), `ofjudge.py` (`BLIND_MOC`'s five new references,
+the ten blind checks in the verdict, V5's reproduction reported and not
+judged at K = 100) and `moc-references.test.ts` (the five new cases);
+`openfoam/trials/a4mesh.py` and `a4bend.py` check the new grids.
+
 ## The review of OpenFOAM's registration (2026-11-23)
 
 An independent review of the section above, `ofref.py`, `ofjudge.py` and
@@ -3153,7 +3336,8 @@ Amendment 3).
     and reviewed independently before use; then every check runs again
     (V1 to V5, with V4's level 4) and five new blind checks are made,
     their answers unseen.
-- Next: Amendment 4, drafted and reviewed independently before use; then
-  V1 to V5 again at K = 100 (V4 with its level 4) and five new blind
-  checks; then the W6 cases and the hold-out. No W6 case runs and
+- Next: Amendment 4 is drafted (above, in OpenFOAM's registration) and
+  goes to an independent review before use; then V1 to V5 again at K =
+  100 (V4 with its level 4), Amendment 3's five blind checks again and
+  five new ones; then the W6 cases and the hold-out. No W6 case runs and
   nothing is served before then: every capped nose stays refused.

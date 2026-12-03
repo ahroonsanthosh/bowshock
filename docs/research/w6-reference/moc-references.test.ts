@@ -44,6 +44,12 @@ const CASES = [
   { name: 'B-ogive5M1.3', calibers: 5, mach: 1.3 },
   { name: 'B-ogive5M2', calibers: 5, mach: 2 },
   { name: 'B-ogive5M3', calibers: 5, mach: 3 },
+  // Amendment 4's five new blind checks.
+  { name: 'B2-ogive4M1.3', calibers: 4, mach: 1.3 },
+  { name: 'B2-ogive4M2', calibers: 4, mach: 2 },
+  { name: 'B2-ogive4M3', calibers: 4, mach: 3 },
+  { name: 'B2-ogive3M2.5', calibers: 3, mach: 2.5 },
+  { name: 'B2-ogive5M1.6', calibers: 5, mach: 1.6 },
 ];
 
 it('computes the blind checks\' references', () => {

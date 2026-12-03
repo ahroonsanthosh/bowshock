@@ -44,6 +44,13 @@ FS_MONOTONE_REGISTERED = 1.25  # `judge.su2_estimate`'s factor on a monotone tot
 # from 640 to 1280 intervals is at most 8.6e-8).
 BLIND_MOC = {"B-ogive3M1.35": 0.107660028, "B-ogive3M3": 0.089916561, "B-ogive5M1.3": 0.042818100,
              "B-ogive5M2": 0.039655554, "B-ogive5M3": 0.036659195}
+# Amendment 4's five new blind checks, by the same code and run (`moc-references.test.ts`).
+BLIND_MOC.update({"B2-ogive4M1.3": 0.064761875, "B2-ogive4M2": 0.059353638, "B2-ogive4M3": 0.054483941,
+                  "B2-ogive3M2.5": 0.093688668, "B2-ogive5M1.6": 0.041307310})
+# The set-up trials' limiter (TRIAL_V5 was made with it). Amendment 4: V5's
+# levels are judged against the trials' only when the registered limiter is
+# theirs; at another K the differences are reported, not judged.
+TRIAL_V5_GRAD = "cellVenkatakrishnan Gauss linear 10"
 # V5's levels in the set-up trials (README, trials items 16 and 17), with these
 # settings, by (Mach number, widening): (drag, its range over the last quarter)
 # as their records hold them. The registered runs' drags on the same levels and
@@ -490,11 +497,12 @@ def _check_v5(run, build, charge):
     hard = {k: v for k, v in est["failures"].items() if k != "R4"}
     # O5: every level a trial ran on the same domain gives the trial's drag (same code, same inputs).
     out["reproduced"] = all(abs(x[0]) <= x[1] for xs in out["againstTrials"].values() for x in xs if x is not None)
+    out["reproductionJudged"] = ofref.REGISTERED["grad"] == TRIAL_V5_GRAD  # Amendment 4
     if "value" in est and "u" in est and not hard:
         d = est["value"] - value
         out.update(difference=d, againstGridPart=abs(d) / (est["uGrid"] + band * value))
         out["pass"] = (est["rho"] < 1 and est["rhoVertex"] < 1 and math.isfinite(est["u"]) and abs(d) <= est["u"] + band * value
-                       and out["reproduced"])
+                       and (out["reproduced"] or not out["reproductionJudged"]))
     else:
         out["pass"] = False
     return out
@@ -523,7 +531,7 @@ def main():
             continue
         fn = {"V1": check_v1, "V2": check_v2, "V3": check_v3, "V5": check_v5}[name.split("-")[0]]
         verdict["checks"][name] = fn(run_of(name), ofref.registered_build(name))
-    for name in ofref.BLIND:
+    for name in (*ofref.BLIND, *ofref.BLIND2):  # Amendment 4: Amendment 3's five and the five new
         verdict["checks"][name] = (check_blind(name)(run_of(name), ofref.registered_build(name)) if have(run_of(name))
                                    else {"pass": False, "why": "not run"})
     for name in LEVEL4_TEST:
