@@ -3072,6 +3072,26 @@ Amendment 3).
     at 38,330). The first save at which it can hold is 55,000 (its last
     quarter from 41,260), if no record from there on is above 1e-9; it
     ends sooner if the residual reaches 1e-10. Not a result.
+    A container restart stopped the window after 38,894 at 43,442; the
+    run went on from the 40,000 save. The rerun did not repeat the lost
+    run's records exactly: over 40,010 to 43,440 its residual records
+    differ from the lost run's by up to 0.07 decades (0.016 on average)
+    and its drag by up to 1.2e-12 of itself. The save holds its fields
+    to 17 digits, so its rounding is not the cause; the cause is not
+    pinned down. Every window resumes from a save in the same way, so
+    the records carry differences of this size wherever a window
+    broke.
+    To 44,810: the residual has levelled just below 1e-9, as the
+    larger-K trial's did: the mean of its log per 500 iterations lies
+    between -9.13 and -9.17 from 40,510, and the mean over the last
+    1,000 iterations is 0.003 decades below the 1,000 before. It is at
+    1e-9.16; the highest record from 41,260 is 1e-9.11 (at 41,960), so
+    the margin to the stall rule's 1e-9 is 0.11 decades, against the
+    rerun's differences of up to 0.07. The drag is level at
+    0.06353433708: its range since 40,000 is 3.8e-13 (6.0e-12 of it).
+    The residual is not falling toward 1e-10, so the level runs on to
+    the 55,000 save, the first at which the stall rule can hold. Not a
+    result.
 - Next: the K = 100 margin test. V4's level 4 and V4's verdict, the last
   of V1 to V5, wait on it and what follows; then the W6 cases and the
   hold-out. No W6 case runs and nothing is served before then: every
